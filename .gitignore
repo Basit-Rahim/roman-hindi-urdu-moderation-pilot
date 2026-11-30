@@ -13,3 +13,6 @@ __pycache__/
 # Run logs (local paths) and checkpoint backups: keep only the count files
 data/prevalence/*.log
 data/prevalence/*.backup-*.json
+
+# External datasets and translations (contain post text): never commit
+data/external/

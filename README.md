@@ -58,6 +58,7 @@ Run these in order from the repository root:
 | 4 | Text-free public ID list | `python -m collection.export_public` | `data/public/posts_ids.csv` |
 | 5 | Language labels (LLM, then blind human review) | see [labelling/README.md](labelling/README.md) | `data/labels/` (git-ignored) |
 | 6 | Counts-only summary | `python -m analysis.summary --output data/summary/pilot_summary.md` | `data/summary/pilot_summary.md` |
+| 7 | Translation-gap probe (classifiers on Roman Urdu vs English) | see [analysis/README.md](analysis/README.md) | `data/summary/translation_gap.md` |
 
 The baseline runs separately, alongside the pipeline:
 

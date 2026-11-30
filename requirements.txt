@@ -7,3 +7,6 @@ zstandard>=0.22
 cbor2>=5.6
 streamlit>=1.30
 pandas>=2.0
+# Optional, for analysis.translation_gap (CPU build is enough):
+# torch  (pip install torch --index-url https://download.pytorch.org/whl/cpu)
+# detoxify
