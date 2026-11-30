@@ -3,8 +3,10 @@
 Question: *Do platforms and language-ID tools mistake Romanized
 Hindi–Urdu posts for English?*
 
- **step 1: collecting candidate posts from
-Bluesky**
+Status: step 1 (collection) and step 2 (LLM language labels) are done; the
+blind human review of 250 posts is in progress. Current counts are in
+[data/summary/pilot_summary.md](data/summary/pilot_summary.md) and
+[data/prevalence/summary_7d.md](data/prevalence/summary_7d.md).
 
 
 ## Repository layout
@@ -19,9 +21,9 @@ collection/   step 1 scripts: search, prevalence, clean, stats, export_public
 common/       shared code: config loading, keyword/script/link filters,
               file and time helpers, Bluesky constants
 
-labelling/    (empty)
+labelling/    step 2: label instructions, batch helper, blind human review app
 
-analysis/     (empty)
+analysis/     step 3: counts-only summary (analysis.summary)
 
 tests/        unit tests (pytest)
 
@@ -54,6 +56,8 @@ Run these in order from the repository root:
 | 2 | Clean (dedupe texts, cap per account) | `python -m collection.clean` | `data/raw/posts_clean.jsonl` |
 | 3 | Summary statistics | `python -m collection.stats --clean` | terminal |
 | 4 | Text-free public ID list | `python -m collection.export_public` | `data/public/posts_ids.csv` |
+| 5 | Language labels (LLM, then blind human review) | see [labelling/README.md](labelling/README.md) | `data/labels/` (git-ignored) |
+| 6 | Counts-only summary | `python -m analysis.summary --output data/summary/pilot_summary.md` | `data/summary/pilot_summary.md` |
 
 The baseline runs separately, alongside the pipeline:
 
